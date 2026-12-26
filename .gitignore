@@ -1,0 +1,19 @@
+# See https://help.github.com/articles/ignoring-files/ for more about .gitignore
+# Node
+node_modules/
+package-lock.json
+package-lock/
+
+# Environment variables
+.env
+
+# Logs
+*.log
+
+# Runtime
+*.pid
+*.seed
+
+# Demo files (optional - keep for development)
+demo-full.js
+demo-server.js
