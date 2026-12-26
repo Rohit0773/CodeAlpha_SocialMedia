@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibely - Social Media Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Auth Overlay -->
+  <div id="authOverlay" class="auth-overlay" style="display: none;">
+    <div class="auth-container">
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="showTab('login')">Login</button>
+        <button class="auth-tab" onclick="showTab('register')">Register</button>
+      </div>
+      
+      <div id="loginTab" class="auth-content active">
+        <h2>Welcome Back</h2>
+        <p>Log in to your Vibely account</p>
+        <form id="loginForm">
+          <div class="form-group">
+            <input type="text" id="loginUsername" placeholder="Email or Username" required>
+          </div>
+          <div class="form-group">
+            <input type="password" id="loginPassword" placeholder="Password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+        <div class="auth-footer">
+          <a href="#" onclick="showTab('register')" style="color: var(--primary-purple);">Create account</a>
+        </div>
+      </div>
+
+      <div id="registerTab" class="auth-content">
+        <h2>Join Vibely</h2>
+        <p>Create a new account</p>
+        <form id="registerForm">
+          <div class="form-group">
+            <input type="text" id="registerFullname" placeholder="Full name" required>
+          </div>
+          <div class="form-group">
+            <input type="text" id="registerUsername" placeholder="Username" required>
+          </div>
+          <div class="form-group">
+            <input type="email" id="registerEmail" placeholder="Email" required>
+          </div>
+          <div class="form-group">
+            <input type="password" id="registerPassword" placeholder="Password" required>
+          </div>
+          <div class="form-group">
+            <input type="password" id="registerConfirmPassword" placeholder="Confirm password" required>
+          </div>
+          <div class="form-group">
+            <input type="text" id="registerProfilePicture" placeholder="Profile picture URL (optional)">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+        </form>
+        <div class="auth-footer">
+          <a href="#" onclick="showTab('login')">Already have an account?</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="main-nav" style="display: none;">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">Vibely</a>
+      
+      <div class="nav-links">
+        <a href="#" id="navHome" class="nav-link active">Home</a>
+        <a href="#" id="navExplore" class="nav-link">Explore</a>
+        <a href="#" id="navNotifications" class="nav-link">Notifications</a>
+        <a href="#" id="navMessages" class="nav-link">Messages</a>
+        <a href="#" id="navBookmarks" class="nav-link">Bookmarks</a>
+        <a href="#" id="navProfile" class="nav-link">Profile</a>
+        <a href="#" id="navSettings" class="nav-link">Settings</a>
+      </div>
+      
+      <div class="nav-actions">
+        <button class="btn btn-secondary" onclick="createPost()">Create Post</button>
+        <div class="user-profile">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="User">
+          <span>User</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div id="mobileNav" style="display: none;">
+    <div class="mobile-nav-container">
+      <a href="#" class="mobile-nav-link active" onclick="showSection('home')">Home</a>
+      <a href="#" class="mobile-nav-link" onclick="showSection('explore')">Explore</a>
+      <a href="#" class="mobile-nav-link" onclick="showSection('notifications')">Notifications</a>
+      <a href="#" class="mobile-nav-link" onclick="showSection('profile')">Profile</a>
+      <button class="mobile-nav-btn" onclick="createPost()">+</button>
+      <a href="#" onclick="showAuthOverlay()" class="mobile-nav-link">Login</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main style="display: none;">
+    <!-- Header -->
+    <header class="page-header">
+      <div class="header-container">
+        <button class="menu-btn" onclick="showMenu()">
+          <i class="fa fa-bars"></i>
+        </button>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search..." onkeyup="handleSearch(this.value)">
+          <button><i class="fa fa-search"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar-left" style="display: none;">
+      <div class="sidebar-header">
+        <a href="#" class="sidebar-logo">Vibely</a>
+        <button class="sidebar-close" onclick="hideMenu()"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="sidebar-nav">
+        <a href="#" onclick="showSection('home')" class="sidebar-item active"><i class="fa fa-home"></i> Home</a>
+        <a href="#" onclick="showSection('explore')" class="sidebar-item"><i class="fa fa-search"></i> Explore</a>
+        <a href="#" onclick="showSection('notifications')" class="sidebar-item"><i class="fa fa-bell"></i> Notifications</a>
+        <a href="#" onclick="showSection('messages')" class="sidebar-item"><i class="fa fa-envelope"></i> Messages</a>
+        <a href="#" onclick="showSection('bookmarks')" class="sidebar-item"><i class="fa fa-bookmark"></i> Bookmarks</a>
+        <a href="#" onclick="showSection('profile')" class="sidebar-item"><i class="fa fa-user"></i> Profile</a>
+        <a href="#" onclick="showSection('settings')" class="sidebar-item"><i class="fa fa-cog"></i> Settings</a>
+        <button class="sidebar-item create-post-btn" onclick="createPost()">Create Post</button>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-section">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="Profile">
+          <span>User</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Stories Section -->
+    <div class="stories-section" style="display: none;">
+      <div class="stories-container">
+        <div class="story-item active">
+          <div class="story-name">Vibely</div>
+          <div class="story-circle"></div>
+        </div>
+        <div class="story-item">
+          <div class="story-name">Alex</div>
+          <div class="story-circle"></div>
+        </div>
+        <div class="story-item">
+          <div class="story-name">Sophie</div>
+          <div class="story-circle"></div>
+        </div>
+        <div class="story-item">
+          <div class="story-name">Marcus</div>
+          <div class="story-circle"></div>
+        </div>
+        <div class="story-item">
+          <div class="story-name">Emily</div>
+          <div class="story-circle"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Post -->
+    <div class="create-post" style="display: none;">
+      <div class="create-post-container">
+        <div class="post-header">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="User">
+          <span>What's on your mind?</span>
+        </div>
+        <textarea id="postCaption" placeholder="Write a caption..." rows="2"></textarea>
+        <div class="post-image-upload">
+          <input type="file" id="postImage" accept="image/*">
+          <button type="button">Add Image</button>
+        </div>
+        <button class="btn btn-primary" onclick="publishPost()">Share</button>
+      </div>
+    </div>
+
+    <!-- Feed -->
+    <section class="feed" style="display: none;">
+      <div class="feed-header">
+        <span>Feed</span>
+        <span id="postCount">0 posts</span>
+      </div>
+      <div class="feed-container" id="feedContainer">
+        <!-- Posts will be loaded here -->
+      </div>
+    </section>
+
+    <!-- Explore Page -->
+    <div class="explore-page" style="display: none;">
+      <div class="explore-header">
+        <div class="search-explore">
+          <input type="text" id="exploreSearch" placeholder="Search users or posts..." onkeyup="handleExploreSearch(this.value)">
+          <button><i class="fa fa-search"></i></button>
+        </div>
+      </div>
+      <div class="explore-container">
+        <div class="trending">
+          <h3>Trending</h3>
+          <div class="hashtag-grid">
+            <span class="hashtag">#travel</span>
+            <span class="hashtag">#photography</span>
+            <span class="hashtag">#fashion</span>
+            <span class="hashtag">#food</span>
+            <span class="hashtag">#art</span>
+          </div>
+        </div>
+        <div class="recommended-users">
+          <h3>Recommended for you</h3>
+          <div class="users-grid" id="suggestedUsersGrid"></div>
+        </div>
+        <div class="popular-posts">
+          <h3>Popular Posts</h3>
+          <div class="posts-grid" id="popularPostsGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notifications Page -->
+    <div class="notifications-page" style="display: none;">
+      <div class="notifications-header">
+        <h2>Notifications</h2>
+        <span class="notif-badge" id="notifBadge">0</span>
+      </div>
+      <div class="notifications-container" id="notificationsContainer">
+        <!-- Notifications will be loaded here -->
+      </div>
+    </div>
+
+    <!-- Bookmarks Page -->
+    <div class="bookmarks-page" style="display: none;">
+      <div class="bookmarks-header">
+        <h2>Bookmarks</h2>
+      </div>
+      <div class="bookmarks-container" id="bookmarksContainer">
+        <!-- Bookmarks will be loaded here -->
+      </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div class="profile-page" style="display: none;">
+      <div class="profile-header">
+        <div class="profile-info">
+          <img id="profilePic" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face" alt="Profile">
+          <div>
+            <h2 id="profileName">Alex Rivera</h2>
+            <p id="profileUsername">@alex_rivera</p>
+          </div>
+        </div>
+        <button class="btn btn-secondary" onclick="editProfile()">Edit Profile</button>
+      </div>
+      
+      <div class="profile-stats">
+        <div class="stat">
+          <span id="postCountStat">0</span>
+          <span>Posts</span>
+        </div>
+        <div class="stat">
+          <span id="followerCount">0</span>
+          <span>Followers</span>
+        </div>
+        <div class="stat">
+          <span id="followingCount">0</span>
+          <span>Following</span>
+        </div>
+      </div>
+      
+      <div class="profile-tabs">
+        <button class="profile-tab active" onclick="showTab('posts')">Posts</button>
+        <button class="profile-tab" onclick="showTab('followers')">Followers</button>
+        <button class="profile-tab" onclick="showTab('following')">Following</button>
+      </div>
+      
+      <div class="profile-content" id="profileContent">
+        <!-- Content will be loaded here -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit Profile Modal -->
+  <div id="editProfileModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeEditProfile()">&times;</span>
+      <h2>Edit Profile</h2>
+      <form id="editProfileForm">
+        <div class="form-group">
+          <input type="text" id="editBio" placeholder="Bio" maxlength="150">
+        </div>
+        <div class="form-group">
+          <input type="text" id="editLocation" placeholder="Location">
+        </div>
+        <div class="form-group">
+          <input type="text" id="editWebsite" placeholder="Website URL">
+        </div>
+        <div class="form-group">
+          <input type="text" id="editProfilePic" placeholder="Profile picture URL">
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Post Modal -->
+  <div id="postModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closePostModal()">&times;</span>
+      <div class="post-detail">
+        <img id="postModalImage" src="" alt="Post">
+        <div class="post-info">
+          <h3 id="postModalUsername"></h3>
+          <p id="postModalCaption"></p>
+        </div>
+      </div>
+      <div class="post-actions">
+        <button class="action-btn like-btn" onclick="likePost()">
+          <i class="fa fa-heart" id="likeIcon"></i>
+          <span id="likeCount">0</span>
+        </button>
+        <button class="action-btn comment-btn">
+          <i class="fa fa-comment"></i>
+          <span id="commentCount">0</span>
+        </button>
+        <button class="action-btn share-btn" onclick="sharePost()">
+          <i class="fa fa-share"></i>
+        </button>
+        <button class="action-btn bookmark-btn" onclick="bookmarkPost()">
+          <i class="fa fa-bookmark" id="bookmarkIcon"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
